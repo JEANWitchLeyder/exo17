@@ -1,0 +1,77 @@
+/* style.css */
+* { box-sizing: border-box; }
+
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+}
+
+.stage{
+  min-height:100vh;
+  background:#4fb3ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 16px;
+}
+
+.phone{
+  width:min(760px, 92vw);
+  background:#fff;
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+  /* easiest way to control row heights */
+  height:520px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+/* row 1 (green) */
+.top{
+  background:#b7d94c;
+  border-radius:8px;
+  height:150px;
+}
+
+/* rows 2-4 (teal) => equal heights */
+.middle{
+  flex:1;                        /* takes remaining height */
+  display:grid;
+  grid-template-columns:repeat(3, 1fr); /* desktop (b) */
+  gap:14px;
+}
+
+.mid{
+  background:#07c6d2;
+  border-radius:8px;
+}
+
+/* bottom gray blocks (desktop (b) = 4 columns) */
+.bottom{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr); /* 4 blocks in one row */
+  gap:14px;
+}
+
+.low{
+  background:#e9eef1;
+  border-radius:8px;
+  height:75px;
+}
+
+@media (max-width: 720px){
+  .phone{ height:560px; }
+
+  .middle{
+    grid-template-columns:1fr;
+    grid-template-rows:repeat(3, 1fr);
+  }
+
+  /* gray becomes 2 columns => 2 rows (2x2) */
+  .bottom{
+    grid-template-columns:repeat(2, 1fr);
+  }
+}
